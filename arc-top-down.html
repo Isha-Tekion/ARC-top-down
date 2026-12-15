@@ -82,6 +82,7 @@ nav.levels a {
   border: 1px solid transparent; border-radius: 999px; padding: 7px 14px; white-space: nowrap;
 }
 nav.levels a:hover { color: var(--ink); border-color: var(--line); }
+nav.levels a[aria-current="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 a:focus-visible, button:focus-visible, textarea:focus-visible, [contenteditable]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 section.level { padding: 40px 0 8px; border-bottom: 1px solid var(--line); }
@@ -184,19 +185,13 @@ textarea.notes {
 </head>
 <body>
 <div class="wrap">
-  <header class="hero">
-    <span class="eyebrow">Tekion ARC · top-down</span>
-    <h1>How a dealership runs, from the top down</h1>
-    <p>Start with the business, then drill into each level. Each level opens the next: the business has departments, departments have leaders, leaders run processes, processes are carried out by frontline personas, and every step writes to one data record.</p>
-  </header>
-
   <nav class="levels" aria-label="Levels">
-    <a href="#l1">1 Business</a>
-    <a href="#l2">2 Departments</a>
-    <a href="#l3">3 Leaders</a>
-    <a href="#l4">4 Processes</a>
-    <a href="#l5">5 Frontline</a>
-    <a href="#l6">6 Data</a>
+    <a href="#l1" data-level="l1">1 Business</a>
+    <a href="#l2" data-level="l2">2 Departments</a>
+    <a href="#l3" data-level="l3">3 Leaders</a>
+    <a href="#l4" data-level="l4">4 Processes</a>
+    <a href="#l5" data-level="l5">5 Frontline</a>
+    <a href="#l6" data-level="l6">6 Data</a>
   </nav>
 
   <!-- Level 1 -->
@@ -204,6 +199,11 @@ textarea.notes {
     <span class="lvl">Level 1 · the business</span>
     <h2 style="margin-top:6px">A dealership is two businesses under one roof</h2>
     <p class="lede">The front end sells vehicles and finance products. Its revenue moves with the market. The back end runs service and parts, which earn from repairs and maintenance. That revenue is steadier from month to month, which is why it is called fixed operations.</p>
+    <div class="flowrow">
+      <div class="step-chip">Front end<span>Sales and F&amp;I, variable revenue</span></div><span class="arrow">→</span>
+      <div class="step-chip">Back end<span>Service and parts, fixed revenue</span></div><span class="arrow">→</span>
+      <div class="step-chip">Accounting<span>One financial record</span></div>
+    </div>
     <div class="grid">
       <div class="card"><h3>Front end</h3><p>New and used sales, F&amp;I and leasing. Variable revenue.</p><span class="tag">Sales</span><span class="tag">F&amp;I</span></div>
       <div class="card"><h3>Back end (fixed operations)</h3><p>Service, parts and body shop. Consistent month to month.</p><span class="tag">Service</span><span class="tag">Parts</span></div>
@@ -344,6 +344,14 @@ textarea.notes {
     <details class="drill">
       <summary><h3>Parts counter</h3><small>Parts · owned by Parts Manager</small></summary>
       <div class="inner">
+        <div class="flowrow">
+          <div class="step-chip">Request<span>Counter, phone or RO line</span></div><span class="arrow">→</span>
+          <div class="step-chip">Stock check<span>On hand and location</span></div><span class="arrow">→</span>
+          <div class="step-chip">Price and order<span>Specials flagged</span></div><span class="arrow">→</span>
+          <div class="step-chip">Issue<span>Picked and sold</span></div><span class="arrow">→</span>
+          <div class="step-chip">Invoice<span>Paid at cashiering</span></div><span class="arrow">→</span>
+          <div class="step-chip">Accounting<span>Cost and sale</span></div>
+        </div>
         <ol class="flow" style="margin-top:4px">
           <li><span class="node">1</span><h3>Parts request enters ARC</h3><p>Counter sale, phone order or RO line. RO requests link back to the repair order.</p></li>
           <li><span class="node">2</span><h3>Check stock and location</h3><p>On-hand stock, bin location and open orders before promising a time.</p></li>
@@ -372,6 +380,13 @@ textarea.notes {
     <h2 style="margin-top:6px">The people who run each process day to day</h2>
     <p class="lede">Personas are grouped by ARC area. Pick an area, then a persona. The sales person's day shows how the work splits between the system and the floor.</p>
 
+    <div class="flowrow">
+      <div class="step-chip">BDC Specialist<span>Books the lead</span></div><span class="arrow">→</span>
+      <div class="step-chip">Sales Person<span>Builds the deal</span></div><span class="arrow">→</span>
+      <div class="step-chip">Sales Manager<span>Approves pricing</span></div><span class="arrow">→</span>
+      <div class="step-chip">F&amp;I Manager<span>Credit and contract</span></div><span class="arrow">→</span>
+      <div class="step-chip">Accounting Clerk<span>Posts to the ledger</span></div>
+    </div>
     <div class="chips" role="group" aria-label="Persona area" id="areas"></div>
     <div class="split">
       <div class="list" id="personaList" role="listbox" aria-label="Personas"></div>
@@ -397,6 +412,14 @@ textarea.notes {
     <p class="lede">Option A is the current journey. Option B builds on it with one customer record from first contact. Each process in level 4 reads and writes that record.</p>
 
     <h3 class="sub">Option A, current journey</h3>
+    <div class="flowrow">
+      <div class="step-chip">Lead<span>OEM site</span></div><span class="arrow">→</span>
+      <div class="step-chip">CRM<span>Dedupe check</span></div><span class="arrow">→</span>
+      <div class="step-chip">Deal<span>Quote, then Booked</span></div><span class="arrow">→</span>
+      <div class="step-chip">F&amp;I<span>Credit, contract</span></div><span class="arrow">→</span>
+      <div class="step-chip">Cashier<span>Payment, receipt</span></div><span class="arrow">→</span>
+      <div class="step-chip">Delivery<span>Inventory closes</span></div>
+    </div>
     <ol class="flow">
       <li><span class="node">1</span><h3>Lead arrives</h3><p>OEM site creates a lead ID with VIN, customer and dealership.</p></li>
       <li><span class="node">2</span><h3>Lead lands in CRM</h3><p>ARC checks the opportunity ID for duplicates.</p></li>
@@ -412,6 +435,14 @@ textarea.notes {
     </div>
 
     <h3 class="sub">Option B, connected journey</h3>
+    <div class="flowrow">
+      <div class="step-chip">Customer record<span>Created once</span></div><span class="arrow">→</span>
+      <div class="step-chip">Sales<span>Same record</span></div><span class="arrow">→</span>
+      <div class="step-chip">F&amp;I<span>Contract and funding</span></div><span class="arrow">→</span>
+      <div class="step-chip">Service<span>Full history</span></div><span class="arrow">→</span>
+      <div class="step-chip">Parts<span>Inventory data</span></div><span class="arrow">→</span>
+      <div class="step-chip">Accounting<span>Financial record</span></div>
+    </div>
     <ol class="flow">
       <li><span class="node">1</span><h3>Customer interest starts the record</h3><p>A web lead, call or walk-in creates one customer record.</p></li>
       <li><span class="node">2</span><h3>Sales build on the first interaction</h3><p>The salesperson adds vehicle interest and the deal to the same record.</p></li>
@@ -557,6 +588,22 @@ textarea.notes {
   renderPersonas();
   renderDay();
   wireNotes(document);
+
+  /* Highlight the level currently in view */
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.levels a[data-level]"));
+  function setCurrent(id) {
+    links.forEach(function (a) {
+      if (a.getAttribute("data-level") === id) { a.setAttribute("aria-current", "true"); }
+      else { a.removeAttribute("aria-current"); }
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { setCurrent(en.target.id); } });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("section.level").forEach(function (s) { io.observe(s); });
+  }
+  setCurrent("l1");
 })();
 </script>
 </body>
