@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>ARC top-down guide</title>
+<meta name="claude:search" content="Top-down guide to a Tekion ARC dealership. Starts with how the business makes money, then departments, leaders, core processes, frontline personas and the data journey. Each level has notes.">
+<style>
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #222630;
+  --muted: #636b78;
+  --line: #dadce1;
+  --accent: #4f53c9;
+  --accent-ink: #ffffff;
+  --sys: #4f53c9;
+  --floor: #c2410c;
+  --soft: #e1def9;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0c10;
+    --surface: #14171f;
+    --ink: #f5f7fa;
+    --muted: #8a9099;
+    --line: #30343f;
+    --accent: #8f93f5;
+    --accent-ink: #0a0c10;
+    --sys: #a5a8ff;
+    --floor: #fb923c;
+    --soft: #1e2230;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0c10;
+  --surface: #14171f;
+  --ink: #f5f7fa;
+  --muted: #8a9099;
+  --line: #30343f;
+  --accent: #8f93f5;
+  --accent-ink: #0a0c10;
+  --sys: #a5a8ff;
+  --floor: #fb923c;
+  --soft: #1e2230;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+body {
+  margin: 0;
+  font: 14px/1.55 var(--body);
+  background: var(--bg);
+  color: var(--ink);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 56px;
+}
+h1, h2, h3 { font-family: var(--display); letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.1; }
+h2 { font-size: 26px; line-height: 1.15; }
+h3 { font-size: 17px; }
+p { margin: 0; max-width: 68ch; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.hero { padding: 40px 0 22px; display: grid; gap: 12px; }
+.hero p { color: var(--muted); font-size: 16px; }
+
+nav.levels {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line);
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+}
+nav.levels::-webkit-scrollbar { display: none; }
+nav.levels a {
+  font: 600 13px var(--body); color: var(--muted); text-decoration: none;
+  border: 1px solid transparent; border-radius: 999px; padding: 7px 14px; white-space: nowrap;
+}
+nav.levels a:hover { color: var(--ink); border-color: var(--line); }
+a:focus-visible, button:focus-visible, textarea:focus-visible, [contenteditable]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+section.level { padding: 40px 0 8px; border-bottom: 1px solid var(--line); }
+section.level:last-of-type { border-bottom: 0; }
+.lvl { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lede { color: var(--muted); margin: 8px 0 20px; font-size: 15px; }
+h3.sub { margin: 26px 0 10px; }
+
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.card p { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.03em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin: 8px 4px 0 0; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; margin: 14px 0 6px; display: block; }
+ul.plain { margin: 0; padding-left: 18px; }
+ul.plain li { margin-bottom: 4px; }
+
+details.drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
+details.drill summary { cursor: pointer; padding: 14px 16px; list-style: none; display: flex; gap: 12px; align-items: center; }
+details.drill summary::-webkit-details-marker { display: none; }
+details.drill summary h3 { font-size: 16px; }
+details.drill summary small { color: var(--muted); font-size: 13px; }
+details.drill summary::after { content: "+"; margin-left: auto; color: var(--muted); font-weight: 600; font-size: 18px; }
+details.drill[open] summary::after { content: "−"; }
+details.drill .inner { padding: 0 16px 16px; display: grid; gap: 8px; }
+details.drill .inner p { color: var(--muted); font-size: 13px; }
+
+.flowrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 6px 0 4px; }
+.flowrow .step-chip {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+  font-size: 13px; font-weight: 600; min-width: 0; flex: 1 1 140px;
+}
+.flowrow .step-chip span { display: block; color: var(--muted); font-weight: 400; font-size: 12px; margin-top: 2px; }
+.flowrow .arrow { align-self: center; color: var(--muted); font-size: 14px; }
+
+ol.flow { list-style: none; margin: 0; padding: 0; }
+ol.flow li { position: relative; padding: 0 0 20px 50px; min-width: 0; }
+ol.flow li:last-child { padding-bottom: 0; }
+ol.flow li::before { content: ""; position: absolute; left: 14px; top: 32px; bottom: 0; width: 2px; background: var(--line); }
+ol.flow li:last-child::before { display: none; }
+ol.flow .node {
+  position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid var(--accent); background: var(--surface); color: var(--accent);
+  display: grid; place-items: center; font: 700 12px var(--display);
+}
+ol.flow h3 { font-size: 15px; }
+ol.flow p { color: var(--muted); font-size: 13px; margin-top: 3px; }
+ol.flow .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+ol.flow .meta b { color: var(--ink); font-weight: 600; }
+
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); margin-bottom: 12px; }
+.toggle button { font: 600 13px var(--body); border: 0; background: transparent; color: var(--muted); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.chip { font: 500 13px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 11px; cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.key { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-right: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.sys { background: var(--sys); }
+.dot.floor { background: var(--floor); }
+.meter { margin: 10px 0 4px; }
+.meter .bar { height: 8px; background: var(--soft); border-radius: 999px; overflow: hidden; }
+.meter .fill { height: 100%; background: var(--sys); border-radius: 999px; }
+.meter small { color: var(--muted); font-size: 12px; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 80px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.timeline li:first-child { border-top: 0; }
+.time { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600; color: var(--muted); padding-top: 2px; }
+.step strong { font-weight: 600; }
+.where { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; color: var(--accent-ink); }
+.where.sys { background: var(--sys); }
+.where.floor { background: var(--floor); }
+.step p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.editable { border-radius: 4px; }
+.editable:focus { background: var(--soft); }
+.hidden-step { display: none !important; }
+
+.notesbox { margin-top: 18px; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px; }
+.notesbox .label { margin-top: 0; }
+textarea.notes {
+  width: 100%; min-height: 90px; font: 14px/1.5 var(--body); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: vertical;
+}
+.empty { color: var(--muted); font-size: 13px; }
+.split { display: grid; gap: 16px; grid-template-columns: 230px minmax(0, 1fr); align-items: start; }
+.list { display: grid; gap: 6px; }
+.list button { text-align: left; font: 600 14px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.list button[aria-selected="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.detail { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-width: 0; }
+.detail .role { color: var(--muted); margin: 4px 0 12px; }
+
+.note { font-size: 12px; color: var(--muted); margin-top: 16px; max-width: 80ch; }
+
+@media (max-width: 700px) {
+  .split { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: 4px; }
+  .flowrow .arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Tekion ARC · top-down</span>
+    <h1>How a dealership runs, from the top down</h1>
+    <p>Start with the business, then drill into each level. Each level opens the next: the business has departments, departments have leaders, leaders run processes, processes are carried out by frontline personas, and every step writes to one data record.</p>
+  </header>
+
+  <nav class="levels" aria-label="Levels">
+    <a href="#l1">1 Business</a>
+    <a href="#l2">2 Departments</a>
+    <a href="#l3">3 Leaders</a>
+    <a href="#l4">4 Processes</a>
+    <a href="#l5">5 Frontline</a>
+    <a href="#l6">6 Data</a>
+  </nav>
+
+  <!-- Level 1 -->
+  <section class="level" id="l1">
+    <span class="lvl">Level 1 · the business</span>
+    <h2 style="margin-top:6px">A dealership is two businesses under one roof</h2>
+    <p class="lede">The front end sells vehicles and finance products. Its revenue moves with the market. The back end runs service and parts, which earn from repairs and maintenance. That revenue is steadier from month to month, which is why it is called fixed operations.</p>
+    <div class="grid">
+      <div class="card"><h3>Front end</h3><p>New and used sales, F&amp;I and leasing. Variable revenue.</p><span class="tag">Sales</span><span class="tag">F&amp;I</span></div>
+      <div class="card"><h3>Back end (fixed operations)</h3><p>Service, parts and body shop. Consistent month to month.</p><span class="tag">Service</span><span class="tag">Parts</span></div>
+      <div class="card"><h3>Control</h3><p>Accounting turns every department's activity into one financial record.</p><span class="tag">Accounting</span></div>
+    </div>
+    <p class="note">Why it matters: a General Manager is measured on total store net profit, so every department has to read from the same record.</p>
+    <div class="notesbox"><span class="label">Notes: level 1</span><textarea class="notes" data-note="l1" placeholder="Write notes about the business model"></textarea></div>
+  </section>
+
+  <!-- Level 2 -->
+  <section class="level" id="l2">
+    <span class="lvl">Level 2 · departments</span>
+    <h2 style="margin-top:6px">Six departments carry the business</h2>
+    <p class="lede">Open a department to see what it owns, the leader who answers for it, and the processes it runs.</p>
+
+    <details class="drill" open>
+      <summary><h3>Sales (new and used)</h3><small>Front end</small></summary>
+      <div class="inner">
+        <p>Owns the first customer touch: leads, appointments, vehicle selection, desking and deal structure.</p>
+        <span class="label">Leader</span><p>Sales Consultant, with the Sales Manager on pricing approval.</p>
+        <span class="label">Processes</span><p>Deal (lease, cash, finance) in level 4.</p>
+      </div>
+    </details>
+    <details class="drill">
+      <summary><h3>F&amp;I (finance and insurance)</h3><small>Front end</small></summary>
+      <div class="inner">
+        <p>Lender selection, credit decisions, product menu, contracts and e-sign.</p>
+        <span class="label">Leader</span><p>F&amp;I Manager.</p>
+        <span class="label">Processes</span><p>Deal, from credit submission to contract.</p>
+      </div>
+    </details>
+    <details class="drill">
+      <summary><h3>Vehicle inventory</h3><small>Supply</small></summary>
+      <div class="inner">
+        <p>Stock entry, PDI, pricing, damage and media, status from stocked in to delivered.</p>
+        <span class="label">Leader</span><p>General Manager, with the Inventory Manager on day-to-day stock.</p>
+        <span class="label">Processes</span><p>Deal delivery and inventory close.</p>
+      </div>
+    </details>
+    <details class="drill">
+      <summary><h3>Service</h3><small>Back end · fixed operations</small></summary>
+      <div class="inner">
+        <p>Repair orders, scheduling, technician dispatch, multipoint inspections, approvals and customer updates.</p>
+        <span class="label">Leader</span><p>Service Advisor writes the RO. The General Manager answers for CSI.</p>
+        <span class="label">Processes</span><p>Repair order and repair entry in level 4.</p>
+      </div>
+    </details>
+    <details class="drill">
+      <summary><h3>Parts</h3><small>Back end · fixed operations</small></summary>
+      <div class="inner">
+        <p>Parts counter, special orders, backorders and sublet status that service depends on.</p>
+        <span class="label">Leader</span><p>Parts Manager.</p>
+        <span class="label">Processes</span><p>Parts counter entry, and parts issued to ROs.</p>
+      </div>
+    </details>
+    <details class="drill">
+      <summary><h3>Accounting</h3><small>Control</small></summary>
+      <div class="inner">
+        <p>Journal entries from inventory, deals, ROs and payments; cashiering; reconciliation; month-end close.</p>
+        <span class="label">Leader</span><p>Controller.</p>
+        <span class="label">Processes</span><p>Accounting posting, in level 4.</p>
+      </div>
+    </details>
+    <div class="notesbox"><span class="label">Notes: level 2</span><textarea class="notes" data-note="l2" placeholder="Write notes about departments"></textarea></div>
+  </section>
+
+  <!-- Level 3 -->
+  <section class="level" id="l3">
+    <span class="lvl">Level 3 · leaders</span>
+    <h2 style="margin-top:6px">Six leaders own the departments</h2>
+    <p class="lede">Each leader signs off on the processes in their department and answers for its numbers.</p>
+    <div class="grid">
+      <div class="card"><h3>General Manager</h3><p>Runs the store and owns net profit across every department.</p><span class="tag">Analytics</span><span class="tag">Approvals</span></div>
+      <div class="card"><h3>Sales Consultant</h3><p>Sells new and used vehicles and builds the deal with the customer.</p><span class="tag">CRM</span><span class="tag">Deals</span></div>
+      <div class="card"><h3>F&amp;I Manager</h3><p>Gets lender decisions, presents products and completes the contract.</p><span class="tag">F&amp;I</span><span class="tag">Contracts</span></div>
+      <div class="card"><h3>Service Advisor</h3><p>Writes the repair order, gets approvals and keeps the shop moving.</p><span class="tag">RO list</span><span class="tag">Scheduler</span></div>
+      <div class="card"><h3>Parts Manager</h3><p>Keeps parts in stock and gets them to service and counter sales on time.</p><span class="tag">Parts inventory</span></div>
+      <div class="card"><h3>Controller</h3><p>Owns the financial record, journal entries and month-end close.</p><span class="tag">Accounting</span></div>
+    </div>
+    <div class="notesbox"><span class="label">Notes: level 3</span><textarea class="notes" data-note="l3" placeholder="Write notes about leaders"></textarea></div>
+  </section>
+
+  <!-- Level 4 -->
+  <section class="level" id="l4">
+    <span class="lvl">Level 4 · processes</span>
+    <h2 style="margin-top:6px">Four core processes move the business</h2>
+    <p class="lede">Each process is owned by a leader from level 3 and carried out by the frontline personas in level 5.</p>
+
+    <details class="drill" open>
+      <summary><h3>Deal</h3><small>Sales and F&amp;I · owned by Sales Consultant and F&amp;I Manager</small></summary>
+      <div class="inner">
+        <span class="label">Deal types</span>
+        <div class="flowrow">
+          <div class="step-chip">Lease<span>Money factor, residual, cap cost</span></div>
+          <div class="step-chip">Cash<span>Paid in full, no lender</span></div>
+          <div class="step-chip">Finance<span>Amount financed, term, APR</span></div>
+        </div>
+        <span class="label">Flow</span>
+        <div class="flowrow">
+          <div class="step-chip">Create deal<span>Sales Person</span></div><span class="arrow">→</span>
+          <div class="step-chip">Structure payments<span>Sales Manager</span></div><span class="arrow">→</span>
+          <div class="step-chip">Credit and products<span>F&amp;I Manager</span></div><span class="arrow">→</span>
+          <div class="step-chip">Contract and e-sign<span>F&amp;I</span></div><span class="arrow">→</span>
+          <div class="step-chip">Payment and receipt<span>Cashier</span></div>
+        </div>
+        <span class="label">Sale types in ARC</span>
+        <p>PERSONAL, PERSONAL (Lease), HOUSE, WHOLESALE, FLEET, BUSINESS, DEALER_TRADE. Deal status: Quote, Booked, Ready to post, Closed or sold; Unwind and Lost are exits.</p>
+        <div class="notesbox" style="margin-top:6px"><span class="label">Notes: deal process</span><textarea class="notes" data-note="p-deal" placeholder="Write notes about the deal process"></textarea></div>
+      </div>
+    </details>
+
+    <details class="drill">
+      <summary><h3>Repair order (RO) and repair entry</h3><small>Service · owned by Service Advisor</small></summary>
+      <div class="inner">
+        <span class="label">RO funnel, from concern to invoice</span>
+        <div class="flowrow">
+          <div class="step-chip">Customer concern<span>Complaint, mileage, warning lights</span></div><span class="arrow">→</span>
+          <div class="step-chip">Technician diagnosis<span>Cause and correction</span></div><span class="arrow">→</span>
+          <div class="step-chip">Recommended work<span>Repairs and maintenance</span></div><span class="arrow">→</span>
+          <div class="step-chip">Services identified<span>Labour lines and op codes</span></div><span class="arrow">→</span>
+          <div class="step-chip">Parts used<span>Qty, cost, sell price</span></div><span class="arrow">→</span>
+          <div class="step-chip">Final invoice<span>Labour, parts and fees</span></div>
+        </div>
+        <span class="label">Repair data entry</span>
+        <ol class="flow" style="margin-top:8px">
+          <li><span class="node">1</span><h3>Open the repair order</h3><p>Link the customer and vehicle and pull in history.</p></li>
+          <li><span class="node">2</span><h3>Record the concern</h3><p>Enter the complaint with mileage and warning lights.</p></li>
+          <li><span class="node">3</span><h3>Technician diagnosis</h3><p>Record cause and correction on the RO line, with inspection results.</p></li>
+          <li><span class="node">4</span><h3>Add labour operations</h3><p>Op code and flat-rate time, approved by the advisor.</p></li>
+          <li><span class="node">5</span><h3>Add parts</h3><p>Parts issued from inventory to the line; stock updates.</p></li>
+          <li><span class="node">6</span><h3>Complete and check</h3><p>Lines marked complete and checked; RO ready to invoice.</p></li>
+          <li><span class="node">7</span><h3>Final invoice and posting</h3><p>Totals labour, parts and fees, then posts to accounting.</p></li>
+        </ol>
+        <div class="notesbox" style="margin-top:6px"><span class="label">Notes: RO and repair</span><textarea class="notes" data-note="p-ro" placeholder="Write notes about ROs and repair entry"></textarea></div>
+      </div>
+    </details>
+
+    <details class="drill">
+      <summary><h3>Parts counter</h3><small>Parts · owned by Parts Manager</small></summary>
+      <div class="inner">
+        <ol class="flow" style="margin-top:4px">
+          <li><span class="node">1</span><h3>Parts request enters ARC</h3><p>Counter sale, phone order or RO line. RO requests link back to the repair order.</p></li>
+          <li><span class="node">2</span><h3>Check stock and location</h3><p>On-hand stock, bin location and open orders before promising a time.</p></li>
+          <li><span class="node">3</span><h3>Price and build the order</h3><p>Priced from the price file; special orders and backorders flagged.</p></li>
+          <li><span class="node">4</span><h3>Pick, issue and mark sold</h3><p>Stock drops and the line is marked sold.</p></li>
+          <li><span class="node">5</span><h3>Invoice and payment</h3><p>Counter sales paid at cashiering; RO parts roll into the RO invoice.</p></li>
+          <li><span class="node">6</span><h3>Accounting posts cost and sale</h3><p>Cost of goods and sale post to accounting.</p></li>
+        </ol>
+        <div class="notesbox" style="margin-top:6px"><span class="label">Notes: parts process</span><textarea class="notes" data-note="p-parts" placeholder="Write notes about the parts process"></textarea></div>
+      </div>
+    </details>
+
+    <details class="drill">
+      <summary><h3>Accounting posting</h3><small>Control · owned by Controller</small></summary>
+      <div class="inner">
+        <p>Deals, ROs, parts and payments all post as journal entries. Cashiering and reconciliation match money to each record. Month-end close gives the store one financial record.</p>
+        <div class="notesbox" style="margin-top:6px"><span class="label">Notes: accounting process</span><textarea class="notes" data-note="p-acct" placeholder="Write notes about accounting"></textarea></div>
+      </div>
+    </details>
+    <div class="notesbox"><span class="label">Notes: level 4</span><textarea class="notes" data-note="l4" placeholder="Write notes about processes"></textarea></div>
+  </section>
+
+  <!-- Level 5 -->
+  <section class="level" id="l5">
+    <span class="lvl">Level 5 · frontline personas</span>
+    <h2 style="margin-top:6px">The people who run each process day to day</h2>
+    <p class="lede">Personas are grouped by ARC area. Pick an area, then a persona. The sales person's day shows how the work splits between the system and the floor.</p>
+
+    <div class="chips" role="group" aria-label="Persona area" id="areas"></div>
+    <div class="split">
+      <div class="list" id="personaList" role="listbox" aria-label="Personas"></div>
+      <div class="detail" id="personaDetail" aria-live="polite"></div>
+    </div>
+
+    <h3 class="sub">Sales Person, a typical day</h3>
+    <p class="lede" style="margin-bottom:10px">The day starts at 8:40. A sales person spends at most 1.5 hours in the system, and the rest on the floor. Click a step to edit it.</p>
+    <div class="toggle" role="group" aria-label="Filter by place of work">
+      <button data-mode="all" aria-pressed="true">Both</button><button data-mode="sys" aria-pressed="false">On system</button><button data-mode="floor" aria-pressed="false">On floor</button>
+    </div>
+    <span class="key"><span class="dot sys"></span>On system</span><span class="key"><span class="dot floor"></span>On floor</span>
+    <div class="meter"><div class="bar"><div class="fill" id="sysFill" style="width:89%"></div></div><small id="sysLabel"></small></div>
+    <ol class="timeline" id="dayList" style="margin-top:10px"></ol>
+    <div class="notesbox"><span class="label">Notes: sales person day</span><textarea class="notes" data-note="day-sales" placeholder="Write notes about the sales person's day"></textarea></div>
+    <div class="notesbox"><span class="label">Notes: level 5</span><textarea class="notes" data-note="l5" placeholder="Write notes about frontline personas"></textarea></div>
+  </section>
+
+  <!-- Level 6 -->
+  <section class="level" id="l6">
+    <span class="lvl">Level 6 · data</span>
+    <h2 style="margin-top:6px">Every step writes to one record</h2>
+    <p class="lede">Option A is the current journey. Option B builds on it with one customer record from first contact. Each process in level 4 reads and writes that record.</p>
+
+    <h3 class="sub">Option A, current journey</h3>
+    <ol class="flow">
+      <li><span class="node">1</span><h3>Lead arrives</h3><p>OEM site creates a lead ID with VIN, customer and dealership.</p></li>
+      <li><span class="node">2</span><h3>Lead lands in CRM</h3><p>ARC checks the opportunity ID for duplicates.</p></li>
+      <li><span class="node">3</span><h3>Deal created and structured</h3><p>Sales Person builds the deal; Sales Manager structures it. Quote, then Booked.</p></li>
+      <li><span class="node">4</span><h3>Lender and products</h3><p>F&amp;I submits credit, takes the decision, generates contracts.</p></li>
+      <li><span class="node">5</span><h3>Payment collected</h3><p>Cashier posts payment and issues a receipt. Ready to post.</p></li>
+      <li><span class="node">6</span><h3>Documents complete</h3><p>Documents verified and supported with e-sign where there is a clerk.</p></li>
+      <li><span class="node">7</span><h3>Delivery and inventory close</h3><p>Inventory closes; Accounting posts journal entries.</p></li>
+    </ol>
+    <div class="card" style="margin-top:14px">
+      <h3>Onboarding: how dealer data gets into ARC</h3>
+      <p style="margin-top:6px">Basic data flows from Salesforce and TOC into ARC on provisioning. Gaps are filled by hand in ARC Dealer Configuration, and the dealer rarely reviews the result, so errors often surface late.</p>
+    </div>
+
+    <h3 class="sub">Option B, connected journey</h3>
+    <ol class="flow">
+      <li><span class="node">1</span><h3>Customer interest starts the record</h3><p>A web lead, call or walk-in creates one customer record.</p></li>
+      <li><span class="node">2</span><h3>Sales build on the first interaction</h3><p>The salesperson adds vehicle interest and the deal to the same record.</p></li>
+      <li><span class="node">3</span><h3>F&amp;I adds contract and funding details</h3><p>Lender, terms, products and funding status join the same deal.</p></li>
+      <li><span class="node">4</span><h3>Service relies on full history</h3><p>The RO opens with past visits, warranty and recalls already in ARC.</p></li>
+      <li><span class="node">5</span><h3>Parts support service with inventory data</h3><p>Availability, pricing and stock location flow into RO lines.</p></li>
+      <li><span class="node">6</span><h3>Accounting turns activity into the financial record</h3><p>Deals, ROs, parts and payments post as journal entries.</p></li>
+    </ol>
+    <div class="notesbox"><span class="label">Notes: level 6</span><textarea class="notes" data-note="l6" placeholder="Write notes about the data journey"></textarea></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var AREAS = [
+    { id: "crm", label: "CRM", personas: [
+      { name: "Sales Person", role: "Owns the lead from first contact to a booked deal.", duties: ["Respond to leads and set appointments", "Build the deal with the customer", "Log every interaction and next step"], mod: "CRM leads, Deals, Appointments, Digital Retail" },
+      { name: "Sales Manager", role: "Watches CRM activity and deal pricing across the sales team.", duties: ["Assign and monitor leads", "Approve deal pricing and structure", "Review team activity and follow-up rates"], mod: "CRM dashboards, Deals, Analytics" },
+      { name: "BDC Specialist", role: "Books and follows up on inbound calls, web leads and service appointments.", duties: ["Work inbound leads and calls", "Book sales and service appointments", "Run follow-up sequences and no-show recovery"], mod: "CRM leads, Appointments, Campaigns" }
+    ]},
+    { id: "retail", label: "Retail", personas: [] },
+    { id: "admin", label: "Admin", personas: [] }
+  ];
+
+  var SALES_DAY = [
+    ["8:40", "sys", 15, "Review leads and appointments", "Open CRM tasks, sort by next action, check today's appointments."],
+    ["8:55", "floor", 0, "Walk the lot and greet first appointments", "Meet customers and confirm the vehicle they came in for."],
+    ["9:30", "floor", 0, "Test drives with customers", "Drive the vehicle with the customer and answer questions on the spot."],
+    ["10:30", "sys", 20, "Build the deal in ARC", "Enter customer, vehicle and trade-in details on the deal."],
+    ["11:00", "floor", 0, "Trade appraisal and walk-around", "Inspect the trade with the customer and note its condition."],
+    ["12:00", "floor", 0, "Lunch and prospect calls", "Break, then call prospects from the day's leads by phone."],
+    ["13:00", "floor", 0, "Desk meeting with the Sales Manager", "Talk through payment structure and pricing face to face."],
+    ["13:45", "sys", 25, "Send the deal for approval", "Submit for pricing approval and update the notes on the deal."],
+    ["14:30", "floor", 0, "Negotiate with the customer", "Step through options and price on the showroom floor."],
+    ["16:00", "sys", 20, "Log follow-ups in CRM", "Add notes and set call-backs for each open lead."],
+    ["16:30", "floor", 0, "Delivery walk-through", "Walk the customer through the car and the paperwork at handover."],
+    ["17:15", "floor", 0, "Wrap up on the floor", "Check in with the team and close the day."]
+  ];
+
+  var state = { area: "crm", persona: "Sales Person", mode: "all", notes: {}, edits: {} };
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function $(sel) { return document.querySelector(sel); }
+  function pressed(b, on) { b.setAttribute("aria-pressed", on ? "true" : "false"); }
+
+  /* Notes: each textarea[data-note] keeps its text in state.notes */
+  function wireNotes(root) {
+    (root || document).querySelectorAll("textarea[data-note]").forEach(function (t) {
+      var k = t.getAttribute("data-note");
+      if (t.dataset.wired !== "1") {
+        t.dataset.wired = "1";
+        t.addEventListener("input", function (e) { state.notes[k] = e.target.value; });
+      }
+      t.value = state.notes[k] || "";
+    });
+  }
+  function noteBox(key, label) {
+    return '<div class="notesbox"><span class="label">Notes: ' + esc(label) + '</span><textarea class="notes" data-note="' + esc(key) + '" placeholder="Write notes about ' + esc(label) + '"></textarea></div>';
+  }
+
+  /* Personas */
+  function renderPersonas() {
+    var areas = $("#areas");
+    areas.innerHTML = "";
+    AREAS.forEach(function (a) {
+      var b = document.createElement("button");
+      b.className = "chip"; b.textContent = a.label;
+      pressed(b, state.area === a.id);
+      b.addEventListener("click", function () {
+        state.area = a.id;
+        state.persona = a.personas.length ? a.personas[0].name : "";
+        renderPersonas();
+      });
+      areas.appendChild(b);
+    });
+
+    var area = AREAS.filter(function (a) { return a.id === state.area; })[0];
+    var list = $("#personaList");
+    var detail = $("#personaDetail");
+    list.innerHTML = "";
+    if (!area.personas.length) {
+      list.innerHTML = '<p class="empty">No personas added yet for ' + esc(area.label) + '.</p>';
+      detail.innerHTML = '<h3>' + esc(area.label) + ' personas</h3><p class="empty" style="margin-top:6px">This area is empty for now. Capture the personas in the notes below.</p>' +
+        noteBox("l5-" + area.id, area.label + " personas");
+      wireNotes(detail);
+      return;
+    }
+    area.personas.forEach(function (p) {
+      var b = document.createElement("button");
+      b.textContent = p.name;
+      b.setAttribute("role", "option");
+      b.setAttribute("aria-selected", p.name === state.persona ? "true" : "false");
+      b.addEventListener("click", function () { state.persona = p.name; renderPersonas(); });
+      list.appendChild(b);
+    });
+    var p = area.personas.filter(function (x) { return x.name === state.persona; })[0] || area.personas[0];
+    detail.innerHTML = '<h3>' + esc(p.name) + '</h3><div class="role">' + esc(p.role) + '</div>' +
+      '<span class="label">Core duties</span><ul class="plain">' + p.duties.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + '</ul>' +
+      '<span class="label">Main ARC modules</span><p>' + esc(p.mod) + '</p>' +
+      noteBox("l5-" + area.id + "-" + p.name.replace(/\W+/g, "-"), p.name);
+    wireNotes(detail);
+  }
+
+  /* Sales day */
+  var sysMin = SALES_DAY.reduce(function (a, s) { return a + (s[1] === "sys" ? s[2] : 0); }, 0);
+  $("#sysFill").style.width = Math.min(100, Math.round((sysMin / 90) * 100)) + "%";
+  $("#sysLabel").textContent = "On system: " + Math.floor(sysMin / 60) + "h " + (sysMin % 60) + "m of the 1h 30m limit. The rest is on the floor.";
+
+  function renderDay() {
+    var list = $("#dayList");
+    list.innerHTML = "";
+    SALES_DAY.forEach(function (s, i) {
+      var li = document.createElement("li");
+      li.setAttribute("data-place", s[1]);
+      var title = state.edits["t" + i] != null ? state.edits["t" + i] : s[3];
+      var detail = state.edits["d" + i] != null ? state.edits["d" + i] : s[4];
+      li.innerHTML = '<span class="time">' + esc(s[0]) + '</span><div class="step">' +
+        '<strong class="editable" contenteditable="true" data-edit="t' + i + '">' + esc(title) + '</strong>' +
+        '<span class="where ' + s[1] + '">' + (s[1] === "sys" ? "On system" : "On floor") + '</span>' +
+        '<p class="editable" contenteditable="true" data-edit="d' + i + '">' + esc(detail) + '</p></div>';
+      list.appendChild(li);
+    });
+    list.querySelectorAll("[data-edit]").forEach(function (n) {
+      n.addEventListener("input", function () { state.edits[n.getAttribute("data-edit")] = n.textContent; });
+    });
+    applyMode();
+  }
+  function applyMode() {
+    document.querySelectorAll("#dayList li").forEach(function (li) {
+      var place = li.getAttribute("data-place");
+      li.classList.toggle("hidden-step", state.mode !== "all" && place !== state.mode);
+    });
+    document.querySelectorAll(".toggle [data-mode]").forEach(function (b) {
+      pressed(b, b.getAttribute("data-mode") === state.mode);
+    });
+  }
+  document.querySelectorAll(".toggle [data-mode]").forEach(function (b) {
+    b.addEventListener("click", function () { state.mode = b.getAttribute("data-mode"); applyMode(); });
+  });
+
+  renderPersonas();
+  renderDay();
+  wireNotes(document);
+})();
+</script>
+</body>
+</html>
